@@ -42,6 +42,8 @@ dependencies {
     implementation 'org.springframework.kafka:spring-kafka'
     // Guava
     implementation 'com.google.guava:guava:33.4.8-jre'
+    // Temporal
+    implementation 'io.temporal:temporal-sdk:1.40.0'
 
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
