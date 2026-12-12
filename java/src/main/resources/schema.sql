@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS product (
+    id      BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name    VARCHAR(100) NOT NULL,
+    stock      INT       NOT NULL DEFAULT 0,
+    lt_ch_dtti TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO product (name, stock, lt_ch_dtti)
+SELECT 'Sample Product', 100, CURRENT_TIMESTAMP
+WHERE NOT EXISTS (SELECT 1 FROM product WHERE id = 1);
