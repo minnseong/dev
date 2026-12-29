@@ -44,6 +44,10 @@ dependencies {
     implementation 'com.google.guava:guava:33.4.8-jre'
     // Temporal
     implementation 'io.temporal:temporal-sdk:1.40.0'
+    // JSP
+    implementation 'org.apache.tomcat.embed:tomcat-embed-jasper'
+    // JWE
+    implementation 'com.nimbusds:nimbus-jose-jwt:9.37.3'
 
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
