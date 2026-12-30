@@ -35,7 +35,7 @@ public class CryptoService {
         );
     }
 
-    public CryptoResponse encryptResponse(String rsaPublicKeyBase64, Object responseBody) throws Exception {
+    public EncryptedResponse encryptResponse(String rsaPublicKeyBase64, Object responseBody) throws Exception {
         PublicKey rsaPublicKey = decodeRsaPublicKey(rsaPublicKeyBase64);
 
         KeyGenerator kg = KeyGenerator.getInstance("AES");
@@ -43,10 +43,11 @@ public class CryptoService {
         SecretKey aesKey = kg.generateKey();
 
         String payload = objectMapper.writeValueAsString(responseBody);
-        String encData = encryptJwe(aesKey, payload);
-        String encryptedAesKey = encryptAesKeyWithRsa(aesKey, rsaPublicKey);
 
-        return new CryptoResponse(encData, encryptedAesKey);
+        CryptoResponse response = new CryptoResponse();
+        response.setEncData(encryptJwe(aesKey, payload));
+        response.setEncryptedAesKey(encryptAesKeyWithRsa(aesKey, rsaPublicKey));
+        return response;
     }
 
     private PublicKey decodeRsaPublicKey(String base64PublicKey) throws Exception {
