@@ -7,8 +7,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import java.util.Map;
-
 @Controller
 @RequestMapping("/crypto")
 public class CryptoController {
@@ -27,7 +25,7 @@ public class CryptoController {
     @PostMapping("/process")
     @EncryptedApi
     @ResponseBody
-    public Map<String, String> process(@RequestBody CryptoRequest request) {
+    public Object process(@RequestBody CryptoRequest request) {
         return cryptoService.getPersonalData(request.getUserId());
     }
 }
