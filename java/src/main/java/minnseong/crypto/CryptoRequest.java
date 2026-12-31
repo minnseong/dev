@@ -5,6 +5,6 @@ import lombok.NoArgsConstructor;
 
 @Getter
 @NoArgsConstructor
-public class CryptoRequest extends EncryptedRequest {
+public class CryptoRequest {
     private String userId;
 }
